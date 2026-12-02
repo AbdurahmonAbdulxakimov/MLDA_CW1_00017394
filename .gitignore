@@ -1,0 +1,26 @@
+.ssh
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Rebuilt by the notebook
+data/processed/*
+!data/processed/.gitkeep
+
+# The written report is submitted on the intranet, not published here
+report/
+
+# Submission archive
+*.zip
