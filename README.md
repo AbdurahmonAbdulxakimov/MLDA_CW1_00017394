@@ -25,6 +25,11 @@ respondents, March 2014 to November 2024, 120 variables.
 - Download: https://www.newyorkfed.org/medialibrary/media/research/microeconomics/interactive/downloads/sce-labor-microdata-public.xlsx
 - Questionnaire: https://www.newyorkfed.org/medialibrary/media/research/microeconomics/interactive/downloads/sce-labor-questionnaire.pdf
 
+What each column and number means is explained in
+[data/DATA_DICTIONARY.md](data/DATA_DICTIONARY.md). The official questionnaire
+with the exact wording of every question is in
+[data/sce-labor-questionnaire.pdf](data/sce-labor-questionnaire.pdf).
+
 See [data/README.md](data/README.md) for the licence terms and attribution.
 
 ## Project structure
@@ -32,20 +37,24 @@ See [data/README.md](data/README.md) for the licence terms and attribution.
 ```
 ├── data/
 │   ├── raw/          original file from the New York Fed (not edited)
-│   └── processed/    cleaned data created by the notebook
-├── notebooks/        Jupyter notebook: load, EDA, preparation, models, evaluation
-├── app/              multi-page Streamlit application
-│   └── pages/
-├── src/              code shared by the notebook and the app
-├── models/           trained models saved for the app
+│   ├── processed/    prepared table created by the notebook and used by the app
+│   ├── DATA_DICTIONARY.md            what each column and number means
+│   └── sce-labor-questionnaire.pdf   official survey questionnaire
+├── notebooks/
+│   └── job_offer_prediction.ipynb   load, EDA, preparation, models, evaluation
+├── app/
+│   ├── Home.py       dashboard with the main numbers
+│   ├── helpers.py    functions shared by the pages
+│   └── pages/        data exploration, preprocessing, model training, prediction
 ├── requirements.txt  Python dependencies
+├── Dockerfile        container that runs the app
 ├── LICENSE           MIT licence (code only)
 └── README.md
 ```
 
 ## Setup
 
-Requires Python 3.10 or newer.
+Requires Python 3.12 or newer.
 
 ```bash
 git clone <repository-url>
@@ -59,16 +68,25 @@ pip install -r requirements.txt
 ## Run the notebook
 
 ```bash
-jupyter lab notebooks/
+jupyter lab notebooks/job_offer_prediction.ipynb
 ```
 
-Run all cells from top to bottom. The notebook reads `data/raw/` and writes
-the cleaned data to `data/processed/` and the trained models to `models/`.
+Run all cells from top to bottom. The notebook reads the file in `data/raw/`
+and writes the prepared table to `data/processed/model_data.csv`.
 
 ## Run the app
 
 ```bash
 streamlit run app/Home.py
+```
+
+The app opens at http://localhost:8501.
+
+## Run the app with Docker
+
+```bash
+docker build -t job-offer-app .
+docker run -p 8501:8501 job-offer-app
 ```
 
 ## Licence
