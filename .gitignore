@@ -15,10 +15,6 @@ venv/
 # Streamlit secrets
 .streamlit/secrets.toml
 
-# Rebuilt by the notebook
-data/processed/*
-!data/processed/.gitkeep
-
 # The written report is submitted on the intranet, not published here
 report/
 
